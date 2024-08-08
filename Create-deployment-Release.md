@@ -1,0 +1,118 @@
+When preparing for a large mass-deployment, a firmware for automatic configuration upon firstboot is desired.
+
+For this, you need to the following:
+
+## Assumptions
+
+We assume you have two remotes configured for the site repo.
+
+ - `origin` as the freifunk-darmstadt repository
+ - `fork` as your own fork of the site
+
+For all steps, you need to be in the root-directory of your `site-ffda` repository.
+
+## Fetch tags
+
+In order to checkout the latest tag, you need to fetch the current tags available in the `origin` repository.
+
+```
+git fetch origin --tags
+```
+
+## Checkout current release
+
+Checkout the release you want to auto-deploy. This is usually the latest release but you can use any commit on the tree. This should only be done if there is a good reason to do so, one case being the necessity of a bugfix which was introduced after the tag.
+
+```
+git checkout x.y.z
+```
+
+## Create deployment branch
+
+After you've checked out the release-tag, you have to create a branch to prepare the deployment-release on.
+
+The branch-name shall follow the following schema:
+
+```
+deployment-<tag>-<location>
+```
+
+One example for a deployment release using the version `3.0.5` at the location `hh36` would be `deployment-3.0.5-hh36`.
+
+To create this branch, execute:
+
+```
+git checkout -b <branchname>
+```
+
+## Prepare Release
+
+The following commits are always required (as of 08/24) for a Firmware to accomplish the following:
+
+ - Disable WiFi-Mesh
+ - Skip setup-mode
+ - Enable wired-mesh on all ports
+
+TODOTODOTDO
+
+You can apply them on your deployment branch like so:
+
+```
+git cherry-pick 
+```
+
+## Make target-specific changes
+
+The previous commits do not take care of the following:
+
+ 1. Enable SSH-Manager
+ 2. Set default-domain
+ 3. Set custom default node-name
+
+
+
+## Push branch
+
+In order to get a first set of images, you can now push the branch to GitHub. This will trigger the pipeline and create image-artifacts.
+
+```
+git push -u origin <branchname>
+```
+
+If you want to push to your own branch in order to create images for yourself, you need to change the remote from `origin` to `fork`.
+
+> [!CAUTION]
+> The images resulting from this step will not have the Autoupdater enabled! You can use these Images
+to test if the resulting settings match your expectations. However, you still need to create a tag in order to enable the autoupdater.
+
+## Download Images
+
+Images are Downloaded after the CI completed them. You can find the Jobs [here](https://github.com/freifunk-darmstadt/site-ffda/actions/workflows/build.yml).
+
+## Create Tag
+
+After you've successfully tested your image, create a tag so a Release on GitHub is created that stores the resulting images indefinitely.
+
+ToDo: We should create a script for this.
+
+A tag should follow the following convention: `<root-version>-<date>-<deployment-location>`
+
+For our previous example, when building on the `08. August 2024` from the root-version `3.0.5` and the target-location `hh36`, our tag-name would be `3.0.5-20240808-hh36`. 
+
+To create this tag, execute
+
+```
+git tag <tag-name>
+```
+
+## Push Tag
+
+To push the tag, execute:
+
+```
+git push -u origin <tag-name>
+```
+
+## Download images
+
+After the build-pipeline succeeded, the images can be found on the [releases page](https://github.com/freifunk-darmstadt/site-ffda/releases).
