@@ -85,7 +85,7 @@ git cherry-pick -x 72058289459c81e462f34246e48085be24ecec05
 ```
 
 You might want to set the default-domain as well as default hostname prefix. To do this,
-you can make these changes. If you are unsure how to do so, see this commit: <ADD HERE>
+you can make these changes. If you are unsure how to do so, see this commit: https://github.com/freifunk-darmstadt/site-ffda/commit/497eb873c62a6c2d4fb417e364a54ba758536bfe
 
 
 ## Push branch
