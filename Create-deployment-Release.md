@@ -54,7 +54,7 @@ the GitHub release action and extend the build-script to work with these special
 # ci: build: update softprops/action-gh-release: v1 -> v2 (#58)
 git cherry-pick -x eda181a9b785fe56cbadcbcf4ec891eccf55d598
 # build-meta: support build of deployment tags (#94)
-git cherry-pick -x a424d74490a3c18474b2f06f9bce0856e26446e8
+git cherry-pick 5025da4167b695f404c7f7425ed3f270aabb4c9f
 ```
 
 The following commit is required (as of 08/24) for a Firmware to accomplish the following:
