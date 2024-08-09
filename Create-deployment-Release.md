@@ -109,6 +109,8 @@ Images are Downloaded after the CI completed them. You can find the Jobs [here](
 
 ## Create Tag
 
+The creation of a tag take care, autoupdate is turned on and the Version is permanently store in the github releases. 
+
 After you've successfully tested your image, create a tag so a Release on GitHub is created that stores the resulting images indefinitely.
 
 ToDo: We should create a script for this.
