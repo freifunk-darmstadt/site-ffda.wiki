@@ -47,28 +47,45 @@ git checkout -b <branchname>
 
 ## Prepare Release
 
-The following commits are always required (as of 08/24) for a Firmware to accomplish the following:
+If you are building a Firmware based on Release 3.0.5, you first need the update of
+the GitHub release action and extend the build-script to work with these special releases.
+
+```bash
+# ci: build: update softprops/action-gh-release: v1 -> v2 (#58)
+git cherry-pick -x eda181a9b785fe56cbadcbcf4ec891eccf55d598
+# build-meta: support build of deployment tags (#94)
+git cherry-pick -x a424d74490a3c18474b2f06f9bce0856e26446e8
+```
+
+The following commit is required (as of 08/24) for a Firmware to accomplish the following:
 
  - Disable WiFi-Mesh
  - Skip setup-mode
  - Enable wired-mesh on all ports
-
-TODOTODOTDO
-
-You can apply them on your deployment branch like so:
+ - Enable SSH-Manager for `ffda` key-group
 
 ```
-git cherry-pick 
+# site: prepare for mass-installation
+git cherry-pick -x b6bf948083b1ea78924595f6879b2b057beaebdb
 ```
 
-## Make target-specific changes
+## Make deployment-specific changes
 
 The previous commits do not take care of the following:
 
- 1. Enable SSH-Manager
+ 1. Enable SSH-Manager for `refugees` key-group
  2. Set default-domain
  3. Set custom default node-name
 
+For adding the `refugees` key-group to the default ssh-manager key-group, cherry pick this commit:
+
+```bash
+# site: enable refugees ssh key-group
+git cherry-pick -x 72058289459c81e462f34246e48085be24ecec05
+```
+
+You might want to set the default-domain as well as default hostname prefix. To do this,
+you can make these changes. If you are unsure how to do so, see this commit: <ADD HERE>
 
 
 ## Push branch
