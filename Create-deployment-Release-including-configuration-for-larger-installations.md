@@ -113,16 +113,12 @@ The creation of a tag take care, autoupdate is turned on and the Version is perm
 
 After you've successfully tested your image, create a tag so a Release on GitHub is created that stores the resulting images indefinitely.
 
-ToDo: We should create a script for this.
-
-A tag should follow the following convention: `<root-version>-<date>-<deployment-location>`
-
 For our previous example, when building on the `08. August 2024` from the root-version `3.0.5` and the target-location `hh36`, our tag-name would be `3.0.5-20240808-hh36`. 
 
 To create this tag, execute
 
 ```
-git tag <tag-name>
+./contrib/create-release.sh <version>-<date +"%Y%m%d">-<location>
 ```
 
 ## Push Tag
